@@ -15,9 +15,6 @@ export default function ResumePage() {
         {/* Screen Action Bar (hidden when printing) */}
         <div className="no-print flex items-center justify-between border-b border-border-subtle pb-6 mb-12">
           <div className="space-y-1">
-            <span className="text-xs uppercase tracking-[0.2em] font-semibold text-muted block">
-              Curriculum Vitae
-            </span>
             <h1 className="font-heading text-3xl font-light text-foreground">
               Dinesh Kaarthik
             </h1>
@@ -44,17 +41,17 @@ export default function ResumePage() {
         {/* The Resume Sheet Container */}
         <div className="space-y-10 print:space-y-6">
           {/* Header Info */}
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-border-subtle pb-8 print:pb-4">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-b-subtle pb-8 print:pb-4">
             <div className="space-y-2">
               {/* Only shown in print format */}
               <h1 className="hidden print:block font-heading text-3xl font-semibold tracking-tight text-black">
-                Dinesh Kaarthik
+                Moode Dinesh Kaarthik
               </h1>
               <p className="font-heading text-xl font-light text-foreground print:text-sm print:font-semibold">
-                Backend Software Engineer & Systems Developer
+                Backend Software Engineer
               </p>
               <p className="text-muted text-xs font-sans font-light leading-relaxed max-w-xl print:text-[10px] print:leading-snug">
-                Backend Engineer specializing in Java, Spring Boot, microservices, and distributed caching systems. Tech content creator and mentor with a global audience of 150K+ developers, combining technical architecture skills with high-fidelity communication.
+                Backend Software Engineer with nearly 2 years of experience building and scaling production-grade backend systems for a product-based media intelligence platform processing millions of social media and news records.
               </p>
             </div>
             
@@ -62,11 +59,11 @@ export default function ResumePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2 text-xs font-mono text-muted print:text-[10px] print:grid-cols-3 print:w-full print:border-t print:border-neutral-200 print:pt-2">
               <span className="flex items-center gap-2">
                 <Mail className="w-3.5 h-3.5 text-foreground print:w-3 print:h-3" />
-                dineshkaarthik.dev@gmail.com
+                kaarthik9493@gmail.com
               </span>
               <span className="flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5 text-foreground print:w-3 print:h-3" />
-                Bengaluru, India
+                Hyderabad, India
               </span>
               <span className="flex items-center gap-2">
                 <Globe className="w-3.5 h-3.5 text-foreground print:w-3 print:h-3" />
@@ -74,11 +71,11 @@ export default function ResumePage() {
               </span>
               <span className="flex items-center gap-2">
                 <Linkedin className="w-3.5 h-3.5 text-foreground print:w-3 print:h-3" />
-                linkedin.com/in/dineshkaarthik
+                linkedin.com/in/dinesh-kaarthik-885015213
               </span>
               <span className="flex items-center gap-2">
                 <Github className="w-3.5 h-3.5 text-foreground print:w-3 print:h-3" />
-                github.com/dineshkaarthik
+                github.com/dineshkaarthikmoode
               </span>
             </div>
           </div>
@@ -94,35 +91,18 @@ export default function ResumePage() {
               <div className="flex justify-between items-start text-sm">
                 <div>
                   <h3 className="font-heading font-semibold text-foreground print:text-xs">
-                    Backend Software Engineer
+                    Software Engineer – Backend
                   </h3>
-                  <p className="text-xs text-muted font-sans font-medium">Prism Distributed Systems</p>
+                  <p className="text-xs text-muted font-sans font-medium">Locus Elite</p>
                 </div>
-                <span className="text-xs text-muted font-mono print:text-[10px]">Mar 2024 - Present</span>
+                <span className="text-xs text-muted font-mono print:text-[10px]">Sep 2024 – Present</span>
               </div>
               <ul className="list-disc list-inside space-y-1.5 text-xs text-muted font-sans font-light leading-relaxed print:text-[10px] print:leading-snug">
-                <li>Architected and deployed a multi-tenant payment backend handling 10k+ concurrent transactions using Java, Spring Boot, and PostgreSQL.</li>
-                <li>Designed two-tier caching pipelines (JVM Local L1 + Redis Cluster L2), dropping API read latencies by 45% (from 180ms to 98ms).</li>
-                <li>Refactored job dispatch logic using Redis queues and Spring Batch to eliminate race conditions, achieving a 3x higher execution throughput.</li>
-                <li>Executed Zero-Downtime schema alterations and tuned relational execution paths in MySQL.</li>
-              </ul>
-            </div>
-
-            {/* Job 2 */}
-            <div className="space-y-3 print:space-y-1.5 pt-4 print:pt-1">
-              <div className="flex justify-between items-start text-sm">
-                <div>
-                  <h3 className="font-heading font-semibold text-foreground print:text-xs">
-                    Associate Backend Developer
-                  </h3>
-                  <p className="text-xs text-muted font-sans font-medium">Apex Tech Labs</p>
-                </div>
-                <span className="text-xs text-muted font-mono print:text-[10px]">Sep 2023 - Mar 2024</span>
-              </div>
-              <ul className="list-disc list-inside space-y-1.5 text-xs text-muted font-sans font-light leading-relaxed print:text-[10px] print:leading-snug">
-                <li>Built Aspect-Oriented system telemetry pipelines, reducing debug cycles for edge cases in production by 50%.</li>
-                <li>Tuned relational index configurations and slow queries, boosting database execution throughput by 35%.</li>
-                <li>Implemented transactional outbox patterns for reliable webhook synchronization with payment processing networks.</li>
+                <li>Designed and engineered scalable backend services powering a media intelligence platform that ingests, indexes, and analyzes millions of records from news and social platforms.</li>
+                <li>Built and optimized core modules for User Activity Tracking, Real-Time Spike Alerting, and posts Virality Growth Detection velocity.</li>
+                <li>Implemented 24/7 background monitoring services with automated hourly email alerts for failed API calls and runtime errors, improving system reliability.</li>
+                <li>Designed and implemented a central authentication system using Servlet Filters, validating every API request and securely managing authentication data with AWS DynamoDB.</li>
+                <li>Managed Linux-based production deployments using PuTTY, handling background jobs, process monitoring, and log debugging.</li>
               </ul>
             </div>
           </div>
@@ -132,14 +112,34 @@ export default function ResumePage() {
             <h2 className="font-heading text-xs font-bold uppercase tracking-widest text-foreground print:text-[10px] print:border-b print:border-neutral-300 print:pb-1">
               Education
             </h2>
-            <div className="flex justify-between items-start text-sm">
-              <div>
-                <h3 className="font-heading font-semibold text-foreground print:text-xs">
-                  Bachelor of Engineering in Computer Science
-                </h3>
-                <p className="text-xs text-muted font-sans">VTU University</p>
+            <div className="space-y-4 print:space-y-2">
+              <div className="flex justify-between items-start text-sm">
+                <div>
+                  <h3 className="font-heading font-semibold text-foreground print:text-xs">
+                    B.Tech in Computer Science & Engineering
+                  </h3>
+                  <p className="text-xs text-muted font-sans">Vishnu Institute of Technology, Bhimavaram | CGPA: 8.51</p>
+                </div>
+                <span className="text-xs text-muted font-mono print:text-[10px]">2020 – 2024</span>
               </div>
-              <span className="text-xs text-muted font-mono print:text-[10px]">2020 - 2023</span>
+              <div className="flex justify-between items-start text-sm pt-2 print:pt-0">
+                <div>
+                  <h3 className="font-heading font-semibold text-foreground print:text-xs">
+                    Intermediate Education (PCM)
+                  </h3>
+                  <p className="text-xs text-muted font-sans">Sri Masters Junior College, Anantapur | GPA: 9.19</p>
+                </div>
+                <span className="text-xs text-muted font-mono print:text-[10px]">2018 – 2020</span>
+              </div>
+              <div className="flex justify-between items-start text-sm pt-2 print:pt-0">
+                <div>
+                  <h3 className="font-heading font-semibold text-foreground print:text-xs">
+                    SSC (Secondary School Certificate)
+                  </h3>
+                  <p className="text-xs text-muted font-sans">Sri Lakshmi Venkateswara Vidyalayam, Anantapur | GPA: 9.5</p>
+                </div>
+                <span className="text-xs text-muted font-mono print:text-[10px]">2017 – 2018</span>
+              </div>
             </div>
           </div>
 
@@ -152,19 +152,19 @@ export default function ResumePage() {
               <div>
                 <h4 className="font-semibold text-foreground mb-1 uppercase tracking-wider text-[10px] print:text-[9px]">Languages</h4>
                 <p className="text-muted font-sans font-light leading-relaxed">
-                  Java (JDK 8/17/21), SQL, Go, TypeScript, JavaScript, HTML/CSS, Bash scripting
+                  Java, SQL, Python, JavaScript
                 </p>
               </div>
               <div>
                 <h4 className="font-semibold text-foreground mb-1 uppercase tracking-wider text-[10px] print:text-[9px]">Frameworks & DB</h4>
                 <p className="text-muted font-sans font-light leading-relaxed">
-                  Spring Boot, Spring Cloud, Hibernate, Spring Batch, JUnit, MySQL, PostgreSQL, Redis, MongoDB
+                  Spring Boot, Java Servlets, REST APIs, JDBC, MySQL, DynamoDB, Elasticsearch
                 </p>
               </div>
               <div>
-                <h4 className="font-semibold text-foreground mb-1 uppercase tracking-wider text-[10px] print:text-[9px]">Architecture & Tools</h4>
+                <h4 className="font-semibold text-foreground mb-1 uppercase tracking-wider text-[10px] print:text-[9px]">Core & Tools</h4>
                 <p className="text-muted font-sans font-light leading-relaxed">
-                  Microservices, Distributed Systems, Kafka, AWS, Docker, Kubernetes, Prometheus, Grafana, Git
+                  OOP, Data Structures, Multithreading, Distributed Systems, Performance Optimization, AWS (S3, SQS, Lambda, DynamoDB), Git, Maven, Linux, Postman
                 </p>
               </div>
             </div>
@@ -176,9 +176,8 @@ export default function ResumePage() {
               Leadership & Community Impact
             </h2>
             <ul className="list-disc list-inside space-y-1.5 text-xs text-muted font-sans font-light leading-relaxed print:text-[10px] print:leading-snug">
-              <li>Created a global tech-education network of **150,000+ developers** teaching Spring Boot, microservice architectures, and distributed systems logic.</li>
-              <li>Published educational tutorials and systems design breakdowns that have accumulated **Millions of views** globally.</li>
-              <li>Delivered **50+ live workshops and coding seminars** covering low-latency designs and thread safety concurrency models.</li>
+              <li>**Technical Content Creator (150K+ Community)**: Created and published long-form and short-form tech tutorials, building a community of 150,000+ followers with millions of views globally.</li>
+              <li>**Technical & Cultural Coordinator (VIT 2022-2024)**: Organized 10+ tech and cultural events attended by 500+ students, and mentored 1,000+ peers on programming and DSA interviews.</li>
             </ul>
           </div>
 

@@ -10,14 +10,14 @@ export default function Footer() {
         {/* Info & Copyright */}
         <div className="flex flex-col md:items-end items-center gap-2">
           <div className="flex items-center space-x-6 text-[10px] uppercase tracking-[0.2em] text-muted">
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
+            <a href="https://www.linkedin.com/in/dinesh-kaarthik-885015213" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
               LinkedIn
             </a>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
+            <a href="https://github.com/dineshkaarthikmoode" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
               GitHub
             </a>
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
-              Twitter
+            <a href="mailto:kaarthik9493@gmail.com" className="hover:text-foreground transition-colors">
+              Email
             </a>
           </div>
           <p className="font-sans text-[10px] text-muted/60 mt-1">

@@ -87,14 +87,14 @@ export default function About() {
     },
   };
 
-  const narrativeText = "I believe backend engineering isn't just about writing code—it's about building resilient pipelines and infrastructure that quietly support the entire product experience. Complexity is easy; simplicity is hard.";
+  const narrativeText = "I engineer high-throughput backend services and real-time analytics pipelines. From indexing millions of social feed records using Java, Spring Boot, and Elasticsearch, to building secure gateways with AWS, I build server-side systems designed for performance and reliability.";
 
   return (
     <section 
       id="about" 
       ref={containerRef}
       onMouseMove={handleMouseMove}
-      className="py-24 md:py-32 bg-background border-t border-border-subtle overflow-hidden relative"
+      className="pt-24 pb-12 md:pt-32 md:pb-16 bg-background border-t border-border-subtle overflow-hidden relative"
     >
       {/* Ambient Moving Spotlight Background */}
       <motion.div 
@@ -116,7 +116,7 @@ export default function About() {
               variants={itemVariants}
               className="text-xs uppercase tracking-[0.2em] font-semibold text-muted block mb-3"
             >
-              Philosophy & Journey
+              Philosophy & Tech Stack
             </motion.span>
             
             <motion.h2 
@@ -124,7 +124,7 @@ export default function About() {
               className="font-heading text-3xl sm:text-4xl font-light tracking-tight text-foreground"
             >
               Quiet engineering. <br />
-              Loud execution.
+              Intelligent scale.
             </motion.h2>
             <motion.div
               initial={{ scaleX: 0 }}
@@ -167,21 +167,30 @@ export default function About() {
 
             {/* Sub-sections of narrative */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
-              <motion.div variants={itemVariants} className="space-y-4">
-                <h3 className="font-heading text-sm font-semibold tracking-wider uppercase text-foreground">
-                  The Engineering Core
+              <motion.div variants={itemVariants} className="space-y-3">
+                <h3 className="font-heading text-xs font-semibold tracking-wider uppercase text-foreground">
+                  Systems Core
                 </h3>
-                <p className="text-muted text-sm font-sans font-light leading-relaxed">
-                  My experience is grounded in Java and the Spring ecosystem. I design RESTful APIs and microservice patterns that scale without compromising data consistency. From schema tuning in MySQL to implementing high-availability distributed caching systems with Redis, I optimize database queries and execution routines to minimize CPU-bound latency.
+                <p className="text-muted text-xs font-sans font-light leading-relaxed">
+                  Java, Spring Boot, Servlets, and SQL. Automating platform operations via asynchronous background processing, scheduled batch jobs, and robust concurrency architectures.
                 </p>
               </motion.div>
 
-              <motion.div variants={itemVariants} className="space-y-4">
-                <h3 className="font-heading text-sm font-semibold tracking-wider uppercase text-foreground">
-                  The Educational Power
+              <motion.div variants={itemVariants} className="space-y-3">
+                <h3 className="font-heading text-xs font-semibold tracking-wider uppercase text-foreground">
+                  Search & Cloud
                 </h3>
-                <p className="text-muted text-sm font-sans font-light leading-relaxed">
-                  Beyond building APIs, I have a deep commitment to sharing technical expertise. As a tech educator with a community of over 150,000 developers, I break down complex concepts like distributed jobs, system design patterns, and cloud orchestration. Explaining complex topics to thousands of students has sharpened my system design reasoning and technical clarity.
+                <p className="text-muted text-xs font-sans font-light leading-relaxed">
+                  Elasticsearch, MySQL, and AWS (DynamoDB, S3, SQS, Lambda). Implementing load balancing, rate limiting, indexing pathways, and distributed database models.
+                </p>
+              </motion.div>
+
+              <motion.div variants={itemVariants} className="space-y-3 pt-2">
+                <h3 className="font-heading text-xs font-semibold tracking-wider uppercase text-foreground">
+                  Outreach & Leadership
+                </h3>
+                <p className="text-muted text-xs font-sans font-light leading-relaxed">
+                  Leading a community of 150K+ developers. Mentoring students and delivering technical sessions covering thread safety, low-latency design, and distributed networks.
                 </p>
               </motion.div>
             </div>

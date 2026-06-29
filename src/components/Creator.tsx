@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useMotionValue, useSpring, useTransform, useMotionTemplate, Variants } from "framer-motion";
-import { Users, Presentation, BookOpen, GraduationCap } from "lucide-react";
+import { Users, Presentation, BookOpen } from "lucide-react";
 
 interface Metric {
   icon: React.ReactNode;
@@ -18,28 +18,21 @@ const metrics: Metric[] = [
     value: 150,
     suffix: "K+",
     label: "Developer Community",
-    description: "Built a global audience of developers seeking to master backend engineering, microservices, and clean code practices."
+    description: "Built a community of 150,000+ followers across social platforms, publishing programming tutorials and backend engineering content."
   },
   {
     icon: <BookOpen className="w-5 h-5" />,
-    value: 15,
+    value: 30,
     suffix: "M+",
     label: "Video Views",
-    description: "Authored technical content, systems architectures breakdowns, and coding courses that have accumulated millions of views."
+    description: "Authored technical content, systems architecture breakdowns, and coding courses that have accumulated over 30 million views."
   },
   {
     icon: <Presentation className="w-5 h-5" />,
-    value: 50,
+    value: 15,
     suffix: "+",
-    label: "Speaking & Workshops",
-    description: "Delivered technical sessions, live coding masterclasses, and bootcamps on distributed databases and system scalability."
-  },
-  {
-    icon: <GraduationCap className="w-5 h-5" />,
-    value: 10,
-    suffix: "K+",
-    label: "Students Mentored",
-    description: "Designed curriculum and guided aspiring programmers directly, helping hundreds secure backend engineering roles."
+    label: "Technical Sessions",
+    description: "Delivered live coding masterclasses, tech sessions, and deep-dives covering distributed database configurations and system design."
   }
 ];
 
@@ -125,7 +118,7 @@ export default function Creator() {
   };
 
   return (
-    <section id="creator" className="py-24 md:py-32 bg-background border-t border-border-subtle overflow-hidden">
+    <section id="creator" className="pt-12 pb-24 md:pt-16 md:pb-32 bg-background border-t border-border-subtle overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <motion.div
           variants={containerVariants}
@@ -157,8 +150,8 @@ export default function Creator() {
             </motion.p>
           </div>
 
-          {/* Right Column: Grid of stats (Col span 8) */}
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {/* Right Column: Grid of stats (Col span 8, exactly 3 columns) */}
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
             {metrics.map((metric, idx) => (
               <motion.div
                 key={idx}

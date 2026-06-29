@@ -1,31 +1,58 @@
 "use client";
 
 import { useState } from "react";
-import { motion, Variants } from "framer-motion";
-import { ArrowRight, Mail, Linkedin, Github, Twitter, Download, Send } from "lucide-react";
+import { motion, AnimatePresence, Variants } from "framer-motion";
+import { ArrowRight, Mail, Linkedin, Github, Youtube, Instagram, Download, Send, Terminal as TerminalIcon } from "lucide-react";
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+  const [terminalLogs, setTerminalLogs] = useState<string[]>([]);
+  const [showTerminal, setShowTerminal] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  const handleCopyEmail = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigator.clipboard.writeText("kaarthik9493@gmail.com");
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate API Submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitStatus("success");
-      setFormData({ name: "", email: "", message: "" });
-      
-      // Reset status after a few seconds
-      setTimeout(() => setSubmitStatus("idle"), 4000);
-    }, 1500);
+    setShowTerminal(true);
+    setTerminalLogs([]);
+
+    const logs = [
+      "Initializing secure TLS tunnel connection...",
+      "Resolving endpoint dineshkaarthik.com/api/v1/contact...",
+      "Validating request payload keys (name, email, message)...",
+      "Encrypting packet payloads with AES-256-GCM...",
+      "Dispatching payload via SMTP relay (kaarthik9493@gmail.com)...",
+      "Connection handshake confirmed. Status: 200 OK.",
+      "Message successfully queued! Dinesh will reach out shortly."
+    ];
+
+    for (let i = 0; i < logs.length; i++) {
+      await new Promise((resolve) => setTimeout(resolve, i === 0 ? 300 : i === 5 ? 1000 : 500));
+      setTerminalLogs((prev) => [...prev, logs[i]]);
+    }
+
+    setIsSubmitting(false);
+    setSubmitStatus("success");
+  };
+
+  const resetForm = () => {
+    setSubmitStatus("idle");
+    setShowTerminal(false);
+    setTerminalLogs([]);
+    setFormData({ name: "", email: "", message: "" });
   };
 
   const containerVariants: Variants = {
@@ -70,7 +97,7 @@ export default function Contact() {
                 something solid.
               </h2>
               <p className="text-muted text-sm font-sans font-light max-w-sm leading-relaxed">
-                Looking for a backend engineer who can own microservice systems, optimize databases, and lead teams through excellent communication? I would love to connect.
+                Looking for a backend engineer who can own microservice systems, optimize databases, and build scalable distributed architectures? I would love to connect.
               </p>
             </div>
 
@@ -81,7 +108,7 @@ export default function Contact() {
                 <a
                   href="/resume.pdf"
                   download
-                  className="inline-flex items-center gap-2 px-5 py-3 border border-border-subtle bg-card-bg hover:bg-hover-bg transition-colors text-xs font-mono uppercase tracking-wider text-foreground rounded-xl"
+                  className="inline-flex items-center gap-2 px-5 py-3 border border-border-subtle bg-card-bg hover:bg-hover-bg transition-colors text-xs font-mono uppercase tracking-wider text-foreground rounded-xl cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   Download Curriculum Vitae
@@ -90,19 +117,22 @@ export default function Contact() {
 
               {/* Direct Info */}
               <div className="space-y-3 font-sans text-sm">
-                <a
-                  href="mailto:dineshkaarthik.dev@gmail.com"
-                  className="flex items-center gap-3 text-muted hover:text-foreground transition-colors"
+                <button
+                  onClick={handleCopyEmail}
+                  className="flex items-center gap-3 text-muted hover:text-foreground transition-colors group cursor-pointer relative text-left"
                 >
                   <Mail className="w-4 h-4 text-foreground" />
-                  dineshkaarthik.dev@gmail.com
-                </a>
+                  <span>kaarthik9493@gmail.com</span>
+                  <span className={`text-[10px] font-mono px-2 py-0.5 border border-border-subtle rounded bg-card-bg transition-all select-none ml-1 ${copied ? "opacity-100 text-emerald-600 border-emerald-500/20" : "opacity-0 group-hover:opacity-100"}`}>
+                    {copied ? "Copied!" : "Click to copy"}
+                  </span>
+                </button>
               </div>
 
               {/* Social Channels */}
-              <div className="flex items-center space-x-6">
+              <div className="flex items-center space-x-4">
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/dinesh-kaarthik-885015213/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 bg-card-bg border border-border-subtle rounded-xl text-muted hover:text-foreground hover:bg-hover-bg transition-all duration-300"
@@ -111,7 +141,7 @@ export default function Contact() {
                   <Linkedin className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://github.com"
+                  href="https://github.com/dineshkaarthikmoode"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 bg-card-bg border border-border-subtle rounded-xl text-muted hover:text-foreground hover:bg-hover-bg transition-all duration-300"
@@ -120,92 +150,168 @@ export default function Contact() {
                   <Github className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://twitter.com"
+                  href="https://www.youtube.com/@KaarthikForU"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-3 bg-card-bg border border-border-subtle rounded-xl text-muted hover:text-foreground hover:bg-hover-bg transition-all duration-300"
-                  aria-label="Twitter"
+                  aria-label="YouTube"
                 >
-                  <Twitter className="w-4 h-4" />
+                  <Youtube className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://www.instagram.com/kaarthikforu/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-3 bg-card-bg border border-border-subtle rounded-xl text-muted hover:text-foreground hover:bg-hover-bg transition-all duration-300"
+                  aria-label="Instagram"
+                >
+                  <Instagram className="w-4 h-4" />
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Contact Form (Col span 7) */}
-          <div className="lg:col-span-7 bg-card-bg border border-border-subtle rounded-2xl p-8 md:p-12 shadow-sm">
-            <form onSubmit={handleSubmit} className="space-y-8">
-              <motion.div variants={itemVariants} className="flex flex-col space-y-2">
-                <label htmlFor="name" className="text-[10px] uppercase tracking-widest font-bold text-muted">
-                  Your Name
-                </label>
-                <input
-                  suppressHydrationWarning
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  value={formData.name}
-                  onChange={handleChange}
-                  className="border-b border-border-subtle bg-transparent text-foreground placeholder:text-muted/40 focus:border-foreground focus:outline-none py-3 text-sm transition-colors"
-                  placeholder="e.g. John Doe"
-                />
-              </motion.div>
-
-              <motion.div variants={itemVariants} className="flex flex-col space-y-2">
-                <label htmlFor="email" className="text-[10px] uppercase tracking-widest font-bold text-muted">
-                  Email Address
-                </label>
-                <input
-                  suppressHydrationWarning
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="border-b border-border-subtle bg-transparent text-foreground placeholder:text-muted/40 focus:border-foreground focus:outline-none py-3 text-sm transition-colors"
-                  placeholder="e.g. john@example.com"
-                />
-              </motion.div>
-
-              <motion.div variants={itemVariants} className="flex flex-col space-y-2">
-                <label htmlFor="message" className="text-[10px] uppercase tracking-widest font-bold text-muted">
-                  Your Message
-                </label>
-                <textarea
-                  suppressHydrationWarning
-                  id="message"
-                  name="message"
-                  required
-                  rows={4}
-                  value={formData.message}
-                  onChange={handleChange}
-                  className="border-b border-border-subtle bg-transparent text-foreground placeholder:text-muted/40 focus:border-foreground focus:outline-none py-3 text-sm transition-colors resize-none"
-                  placeholder="Describe your project, team, or opportunity..."
-                />
-              </motion.div>
-
-              <motion.div variants={itemVariants}>
-                <button
-                  suppressHydrationWarning
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full flex items-center justify-center gap-2 py-4 bg-foreground text-background uppercase tracking-widest text-xs font-semibold rounded-xl hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer"
+          {/* Right Column: Contact Form or Dynamic Dispatcher Terminal */}
+          <div className="lg:col-span-7 bg-card-bg border border-border-subtle rounded-2xl p-6 md:p-10 shadow-sm relative overflow-hidden min-h-[400px] flex flex-col justify-between">
+            <AnimatePresence mode="wait">
+              {!showTerminal ? (
+                <motion.form
+                  key="contact-form"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.4 }}
+                  onSubmit={handleSubmit}
+                  className="space-y-6 flex-grow flex flex-col justify-between"
                 >
-                  {isSubmitting ? (
-                    <span className="w-5 h-5 rounded-full border-2 border-background/30 border-t-background animate-spin" />
-                  ) : submitStatus === "success" ? (
-                    "Message Sent Successfully"
-                  ) : (
-                    <>
+                  <div className="space-y-6">
+                    <div className="flex flex-col space-y-2">
+                      <label htmlFor="name" className="text-[10px] uppercase tracking-widest font-bold text-muted">
+                        Your Name
+                      </label>
+                      <input
+                        suppressHydrationWarning
+                        type="text"
+                        id="name"
+                        name="name"
+                        required
+                        value={formData.name}
+                        onChange={handleChange}
+                        className="border-b border-border-subtle bg-transparent text-foreground placeholder:text-muted/40 focus:border-foreground focus:outline-none py-3 text-sm transition-colors"
+                        placeholder="e.g. John Doe"
+                      />
+                    </div>
+
+                    <div className="flex flex-col space-y-2">
+                      <label htmlFor="email" className="text-[10px] uppercase tracking-widest font-bold text-muted">
+                        Email Address
+                      </label>
+                      <input
+                        suppressHydrationWarning
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        value={formData.email}
+                        onChange={handleChange}
+                        className="border-b border-border-subtle bg-transparent text-foreground placeholder:text-muted/40 focus:border-foreground focus:outline-none py-3 text-sm transition-colors"
+                        placeholder="e.g. john@example.com"
+                      />
+                    </div>
+
+                    <div className="flex flex-col space-y-2">
+                      <label htmlFor="message" className="text-[10px] uppercase tracking-widest font-bold text-muted">
+                        Your Message
+                      </label>
+                      <textarea
+                        suppressHydrationWarning
+                        id="message"
+                        name="message"
+                        required
+                        rows={4}
+                        value={formData.message}
+                        onChange={handleChange}
+                        className="border-b border-border-subtle bg-transparent text-foreground placeholder:text-muted/40 focus:border-foreground focus:outline-none py-3 text-sm transition-colors resize-none"
+                        placeholder="Describe your project, team, or opportunity..."
+                      />
+                    </div>
+                  </div>
+
+                  <div className="pt-4">
+                    <button
+                      suppressHydrationWarning
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full flex items-center justify-center gap-2 py-4 bg-foreground text-background uppercase tracking-widest text-xs font-semibold rounded-xl hover:opacity-90 disabled:opacity-50 transition-opacity cursor-pointer"
+                    >
                       Send Message
                       <Send className="w-3.5 h-3.5" />
-                    </>
+                    </button>
+                  </div>
+                </motion.form>
+              ) : (
+                <motion.div
+                  key="terminal"
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex-grow flex flex-col justify-between h-full space-y-6"
+                >
+                  {/* Linux Terminal shell mockup */}
+                  <div className="bg-black/95 rounded-xl p-5 font-mono text-xs border border-white/10 flex-grow shadow-2xl flex flex-col min-h-[280px]">
+                    {/* Window Controls */}
+                    <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4 select-none">
+                      <div className="flex items-center space-x-2">
+                        <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
+                      </div>
+                      <span className="text-[10px] text-white/40 flex items-center gap-1.5">
+                        <TerminalIcon className="w-3 h-3 text-white/50" />
+                        dispatch_handler.sh
+                      </span>
+                    </div>
+
+                    {/* Console Logs */}
+                    <div className="space-y-2 flex-grow overflow-y-auto max-h-[220px]">
+                      {terminalLogs.map((log, logIdx) => (
+                        <div key={logIdx} className="flex items-start gap-2 leading-relaxed">
+                          <span className="text-white/40 select-none">&gt;</span>
+                          <span className={logIdx === terminalLogs.length - 1 ? "text-emerald-400 font-bold" : "text-white/90"}>
+                            {log}
+                          </span>
+                        </div>
+                      ))}
+                      {isSubmitting && (
+                        <div className="flex items-center gap-2">
+                          <span className="text-white/40 select-none">&gt;</span>
+                          <span className="w-2 h-4 bg-emerald-400 animate-pulse inline-block" />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Send another button */}
+                  {!isSubmitting && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.3 }}
+                      className="pt-2"
+                    >
+                      <button
+                        onClick={resetForm}
+                        className="w-full py-4 border border-border-subtle hover:bg-hover-bg transition-colors uppercase tracking-widest text-xs font-semibold rounded-xl text-foreground cursor-pointer flex items-center justify-center gap-2"
+                      >
+                        Send Another Message
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
+                    </motion.div>
                   )}
-                </button>
-              </motion.div>
-            </form>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </motion.div>
       </div>

@@ -17,16 +17,16 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Dinesh Kaarthik | Backend Software Engineer & Tech Content Creator",
-  description: "Portfolio of Dinesh Kaarthik, a Backend Software Engineer specializing in Distributed Systems, Java/Spring Boot, and cloud architecture. Educator and Tech Content Creator leading a 150K+ community.",
+  title: "Moode Dinesh Kaarthik | Backend Software Engineer",
+  description: "Portfolio of Moode Dinesh Kaarthik, a Backend Software Engineer specializing in scalable microservices, real-time analytics pipelines, and cloud systems with Java, Spring Boot, and AWS.",
   keywords: [
     "Dinesh Kaarthik",
+    "Moode Dinesh Kaarthik",
     "Backend Engineer",
     "Java Developer",
     "Spring Boot",
-    "Microservices",
+    "Elasticsearch",
     "Distributed Systems",
-    "Tech Content Creator",
     "Systems Architect"
   ],
   authors: [{ name: "Dinesh Kaarthik" }],
@@ -35,14 +35,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://dineshkaarthik.com",
-    title: "Dinesh Kaarthik | Backend Software Engineer & Tech Content Creator",
-    description: "Backend Software Engineer specializing in scalable microservices, distributed caching, and performance tuning. Mentoring 150K+ developers globally.",
+    title: "Moode Dinesh Kaarthik | Backend Software Engineer",
+    description: "Backend Software Engineer specializing in scalable microservices, real-time analytics pipelines, and cloud systems with Java, Spring Boot, and AWS.",
     siteName: "Dinesh Kaarthik Portfolio"
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dinesh Kaarthik | Backend Software Engineer",
-    description: "Backend Software Engineer specializing in scalable microservices. Content Creator & Mentor.",
+    title: "Moode Dinesh Kaarthik | Backend Software Engineer",
+    description: "Backend Software Engineer specializing in scalable microservices, Java/Spring Boot, and AWS.",
   },
   robots: {
     index: true,

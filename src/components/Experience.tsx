@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, Variants } from "framer-motion";
-import { Briefcase, Calendar, CheckCircle2 } from "lucide-react";
+import { Briefcase, Calendar } from "lucide-react";
 
 interface Job {
   company: string;
@@ -14,31 +14,18 @@ interface Job {
 
 const experiences: Job[] = [
   {
-    company: "Prism Distributed Systems",
-    role: "Backend Software Engineer",
-    period: "Mar 2024 - Present",
-    location: "Bengaluru, India (Hybrid)",
+    company: "Locus Elite",
+    role: "Software Engineer – Backend",
+    period: "Sep 2024 – Present",
+    location: "Hyderabad, India",
     outcomes: [
-      "Architected and deployed a multi-tenant microservices payment backend handling 10k+ concurrent transactions, utilizing Java, Spring Boot, and PostgreSQL.",
-      "Optimized data querying pipelines by implementing Redis distributed cache cluster with smart cache eviction logic, slashing read latency by 45% (from 180ms to 98ms).",
-      "Redesigned the distributed job scheduler using Redis queues and Spring Batch, resulting in a 3x higher throughput and preventing daily background worker race conditions.",
-      "Led migrations of legacy relational schemas in MySQL with zero downtime, executing precise database script staging and optimization of database indexes.",
-      "Containerized microservices using Docker/AWS ECS and established fully-automated CI/CD pipelines, reducing delivery cycles from days to under 15 minutes."
+      "Engineered core backend services powering a media intelligence platform ingesting and indexing millions of records from LinkedIn, Instagram, X, YouTube, TikTok, Reddit, and global news sources.",
+      "Architected system modules for user activity analytics, real-time threshold alerts, and posts growth virality velocity detection.",
+      "Secured API gateway access by implementing central authentication filters backed by AWS DynamoDB role validations.",
+      "Designed 24/7 background scheduled processors and error-alerting daemons, increasing platform reliability and uptime.",
+      "Optimized Elasticsearch indexing templates and MySQL relational indexes, resolving latency overhead on high-volume analytical queries."
     ],
-    tech: ["Java", "Spring Boot", "MySQL", "Redis", "AWS ECS", "Microservices", "Docker", "REST APIs", "System Design"]
-  },
-  {
-    company: "Apex Tech Labs",
-    role: "Associate Backend Developer",
-    period: "Sep 2023 - Mar 2024",
-    location: "Remote",
-    outcomes: [
-      "Built real-time system observability pipelines using Spring Boot AOP and logging wrappers, reducing resolution time for production edge cases by 50%.",
-      "Refactored relational queries and index configurations, yielding a 35% performance speedup on complex report-generation queries.",
-      "Developed high-throughput webhook integrations with third-party billing providers, ensuring failover retry policies and data consistency via transactional outbox patterns.",
-      "Coordinated with frontend engineers to design robust REST API contracts, ensuring strict OpenAPI/Swagger specifications and validation mechanisms."
-    ],
-    tech: ["Java", "Spring Boot", "MySQL", "Hibernate", "REST APIs", "JUnit", "AWS S3", "Git"]
+    tech: ["Java", "Spring Boot", "Servlets", "Elasticsearch", "AWS DynamoDB", "MySQL", "AWS S3", "AWS SQS", "Lambda", "Linux", "PuTTY"]
   }
 ];
 
@@ -94,10 +81,17 @@ export default function Experience() {
               <motion.div
                 key={idx}
                 variants={itemVariants}
-                className="relative space-y-6"
+                whileHover="hover"
+                className="relative space-y-6 group"
               >
                 {/* Timeline node dot */}
-                <div className="absolute -left-[31px] md:-left-[47px] top-1.5 w-[11px] h-[11px] rounded-full border-2 border-foreground bg-background" />
+                <motion.div
+                  variants={{
+                    hover: { scale: 1.4, backgroundColor: "var(--foreground)" }
+                  }}
+                  transition={{ type: "spring", stiffness: 300, damping: 15 }}
+                  className="absolute -left-[31px] md:-left-[47px] top-1.5 w-[11px] h-[11px] rounded-full border-2 border-foreground bg-background z-10"
+                />
 
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 border-b border-border-subtle pb-4">
                   <div>
@@ -121,10 +115,10 @@ export default function Experience() {
                 </div>
 
                 {/* Outcome list */}
-                <ul className="space-y-3.5">
+                <ul className="space-y-3">
                   {job.outcomes.map((outcome, itemIdx) => (
                     <li key={itemIdx} className="flex items-start gap-3 text-muted text-sm font-sans font-light leading-relaxed">
-                      <CheckCircle2 className="w-4.5 h-4.5 text-foreground shrink-0 mt-0.5" />
+                      <span className="text-foreground/40 shrink-0 mt-1 font-mono text-[11px] select-none">//</span>
                       <span>{outcome}</span>
                     </li>
                   ))}

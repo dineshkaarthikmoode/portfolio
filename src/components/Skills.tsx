@@ -12,123 +12,143 @@ interface SkillCategory {
 const skillSets: SkillCategory[] = [
   {
     category: "Languages",
-    items: ["Java (JDK 8/17/21)", "SQL", "Go", "TypeScript", "JavaScript", "HTML/CSS", "Bash"]
+    items: ["Java", "SQL", "Python", "JavaScript"]
   },
   {
-    category: "Frameworks",
-    items: ["Spring Boot", "Spring Cloud", "Spring Security", "Hibernate ORM", "Spring Batch", "JUnit 5", "Express.js"]
+    category: "Backend",
+    items: ["Spring Boot", "Java Servlets", "REST APIs", "JDBC"]
   },
   {
-    category: "Databases & Caches",
-    items: ["MySQL", "PostgreSQL", "Redis Cluster", "Redis Pub/Sub", "MongoDB", "Elasticsearch"]
+    category: "Databases & AWS",
+    items: ["MySQL", "DynamoDB", "Elasticsearch", "S3", "SQS", "Lambda"]
   },
   {
-    category: "Architecture & Design",
-    items: ["Microservices", "Distributed Systems", "Event-Driven Architecture", "RESTful APIs", "System Design", "Concurrency & Threading", "Message Queuing (Kafka)"]
+    category: "Systems Core",
+    items: ["OOP", "Data Structures", "Multithreading", "Distributed Systems", "Performance Optimization", "Authentication & Authorization", "Background Jobs"]
   },
   {
-    category: "Cloud & Infrastructure",
-    items: ["AWS (ECS, EC2, RDS, S3)", "Docker", "Kubernetes", "Linux Shell / Bash CLI", "CI/CD (GitHub Actions)", "Git Version Control"]
+    category: "Scale & Reliability",
+    items: ["Rate Limiting", "Load Balancing", "Horizontal & Vertical Scaling"]
   },
   {
-    category: "Tools & Observability",
-    items: ["Prometheus", "Grafana", "Maven", "Gradle", "IntelliJ IDEA", "Postman", "Docker Compose"]
+    category: "Developer Tools",
+    items: ["Git", "Maven", "Linux", "Postman"]
   }
 ];
 
 // Experience and Project Mapping Database for Skills
 const skillUsageMap: Record<string, { roles: string[]; projects: string[] }> = {
-  "Java (JDK 8/17/21)": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems", "Associate Backend Developer at Apex Tech Labs"],
-    projects: ["Hydra-DB", "Sentinel-Auth", "CronFlow"]
+  "Java": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform", "Distributed URL Shortener"]
   },
   "SQL": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems", "Associate Backend Developer at Apex Tech Labs"],
-    projects: ["Hydra-DB", "CronFlow"]
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform", "Distributed URL Shortener"]
   },
-  "Go": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems"],
-    projects: ["Sentinel-Auth"]
+  "Python": {
+    roles: ["Systems Developer"],
+    projects: ["Distributed URL Shortener"]
   },
-  "TypeScript": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems"],
-    projects: ["Sentinel-Auth", "Dinesh Kaarthik Portfolio"]
+  "JavaScript": {
+    roles: ["Systems Developer"],
+    projects: ["Media Intelligence Platform", "Dinesh Kaarthik Portfolio"]
   },
   "Spring Boot": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems", "Associate Backend Developer at Apex Tech Labs"],
-    projects: ["Hydra-DB", "Sentinel-Auth", "CronFlow"]
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Media Intelligence Platform", "Distributed URL Shortener"]
   },
-  "Spring Cloud": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems"],
-    projects: ["Sentinel-Auth"]
+  "Java Servlets": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform"]
   },
-  "Spring Security": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems", "Associate Backend Developer at Apex Tech Labs"],
-    projects: ["Sentinel-Auth"]
+  "REST APIs": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform", "Distributed URL Shortener"]
   },
-  "Hibernate ORM": {
-    roles: ["Associate Backend Developer at Apex Tech Labs"],
-    projects: ["Hydra-DB"]
-  },
-  "Spring Batch": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems"],
-    projects: ["CronFlow"]
+  "JDBC": {
+    roles: ["Software Engineer – Backend"],
+    projects: ["Media Intelligence Platform"]
   },
   "MySQL": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems", "Associate Backend Developer at Apex Tech Labs"],
-    projects: ["Hydra-DB"]
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform", "Distributed URL Shortener"]
   },
-  "PostgreSQL": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems"],
-    projects: ["CronFlow"]
+  "DynamoDB": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform"]
   },
-  "Redis Cluster": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems"],
-    projects: ["Hydra-DB", "Sentinel-Auth", "CronFlow"]
+  "Elasticsearch": {
+    roles: ["Software Engineer – Backend"],
+    projects: ["Media Intelligence Platform"]
   },
-  "Redis Pub/Sub": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems"],
-    projects: ["Hydra-DB", "Sentinel-Auth"]
+  "S3": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform"]
   },
-  "Microservices": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems"],
-    projects: ["Hydra-DB", "Sentinel-Auth", "CronFlow"]
+  "SQS": {
+    roles: ["Software Engineer – Backend"],
+    projects: ["Media Intelligence Platform"]
+  },
+  "Lambda": {
+    roles: ["Software Engineer – Backend"],
+    projects: ["Media Intelligence Platform"]
+  },
+  "OOP": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform", "Distributed URL Shortener"]
+  },
+  "Data Structures": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform", "Distributed URL Shortener"]
+  },
+  "Multithreading": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Distributed URL Shortener"]
   },
   "Distributed Systems": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems"],
-    projects: ["Hydra-DB", "Sentinel-Auth", "CronFlow"]
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform", "Distributed URL Shortener"]
   },
-  "Event-Driven Architecture": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems"],
-    projects: ["CronFlow"]
+  "Performance Optimization": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform", "Distributed URL Shortener"]
   },
-  "RESTful APIs": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems", "Associate Backend Developer at Apex Tech Labs"],
-    projects: ["Hydra-DB", "Sentinel-Auth", "CronFlow"]
+  "Authentication & Authorization": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform", "Distributed URL Shortener"]
   },
-  "Message Queuing (Kafka)": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems"],
-    projects: ["CronFlow"]
+  "Background Jobs": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform"]
   },
-  "AWS (ECS, EC2, RDS, S3)": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems", "Associate Backend Developer at Apex Tech Labs"],
-    projects: ["Hydra-DB", "Sentinel-Auth", "CronFlow"]
+  "Rate Limiting": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Media Intelligence Platform", "Distributed URL Shortener"]
   },
-  "Docker": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems"],
-    projects: ["Hydra-DB", "Sentinel-Auth", "CronFlow"]
+  "Load Balancing": {
+    roles: ["Software Engineer – Backend"],
+    projects: ["Media Intelligence Platform"]
   },
-  "Kubernetes": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems"],
-    projects: ["Sentinel-Auth"]
+  "Horizontal & Vertical Scaling": {
+    roles: ["Software Engineer – Backend"],
+    projects: ["Media Intelligence Platform"]
   },
-  "Prometheus": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems"],
-    projects: ["Sentinel-Auth"]
+  "Git": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform", "Distributed URL Shortener"]
   },
-  "Grafana": {
-    roles: ["Backend Software Engineer at Prism Distributed Systems"],
-    projects: ["Sentinel-Auth"]
+  "Maven": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform", "Distributed URL Shortener"]
+  },
+  "Linux": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform", "Distributed URL Shortener"]
+  },
+  "Postman": {
+    roles: ["Software Engineer – Backend", "Systems Developer"],
+    projects: ["Server Usage Analytics", "Media Intelligence Platform", "Distributed URL Shortener"]
   }
 };
 
@@ -159,21 +179,21 @@ export default function Skills() {
   const activeUsage = hoveredSkill ? skillUsageMap[hoveredSkill] : null;
 
   return (
-    <section id="skills" className="py-24 md:py-32 bg-[#F3F3F0] border-t border-border-subtle flex-grow">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col justify-between h-full min-h-[600px]">
+    <section id="skills" className="py-12 md:py-16 bg-[#F3F3F0] border-t border-border-subtle flex-grow">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col justify-between h-full min-h-[480px]">
         
         <div>
           {/* Section Header */}
-          <div className="mb-16 md:mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-4">
+          <div className="mb-8 md:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2">
               <span className="text-xs uppercase tracking-[0.2em] font-semibold text-muted block">
                 Capabilities
               </span>
-              <h2 className="font-heading text-4xl md:text-5xl font-light tracking-tight text-foreground">
+              <h2 className="font-heading text-3xl md:text-4xl font-light tracking-tight text-foreground">
                 Technical Stack
               </h2>
             </div>
-            <p className="text-muted text-sm max-w-sm font-sans font-light leading-relaxed">
+            <p className="text-muted text-xs max-w-sm font-sans font-light leading-relaxed">
               Hover over any capability to trace where it was deployed in my professional work history and software case studies.
             </p>
           </div>
@@ -184,23 +204,23 @@ export default function Skills() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
-            className="space-y-10"
+            className="space-y-4"
           >
             {skillSets.map((set, idx) => (
               <motion.div
                 key={idx}
                 variants={itemVariants}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 pb-6 border-b border-border-subtle last:border-b-0"
+                className="grid grid-cols-1 lg:grid-cols-12 gap-2 lg:gap-6 pb-3 border-b border-border-subtle last:border-b-0"
               >
                 {/* Category label */}
                 <div className="lg:col-span-3">
-                  <h3 className="font-heading text-xs font-semibold tracking-wider uppercase text-foreground">
+                  <h3 className="font-heading text-[10px] font-semibold tracking-wider uppercase text-foreground/80 mt-1">
                     {set.category}
                   </h3>
                 </div>
 
                 {/* Items List */}
-                <div className="lg:col-span-9 flex flex-wrap gap-x-6 gap-y-4">
+                <div className="lg:col-span-9 flex flex-wrap gap-x-5 gap-y-2.5">
                   {set.items.map((skill, sIdx) => {
                     const isHovered = hoveredSkill === skill;
                     const isAnyHovered = hoveredSkill !== null;
@@ -210,20 +230,20 @@ export default function Skills() {
                         key={sIdx}
                         onMouseEnter={() => setHoveredSkill(skill)}
                         onMouseLeave={() => setHoveredSkill(null)}
-                        className="font-heading text-lg sm:text-xl font-light cursor-default transition-all duration-300 relative inline-flex items-center"
+                        className="font-heading text-sm sm:text-base font-light cursor-default transition-all duration-300 relative inline-flex items-center"
                         style={{
                           color: isHovered 
                             ? "var(--foreground)" 
                             : isAnyHovered 
                               ? "rgba(112, 112, 112, 0.25)" 
                               : "var(--muted)",
-                          transform: isHovered ? "scale(1.05)" : "scale(1)",
+                          transform: isHovered ? "scale(1.03)" : "scale(1)",
                         }}
                       >
                         {skill}
                         {sIdx < set.items.length - 1 && (
                           <span 
-                            className="ml-6 text-border-subtle text-xs select-none pointer-events-none"
+                            className="ml-5 text-border-subtle text-[10px] select-none pointer-events-none"
                             style={{
                               color: isAnyHovered ? "rgba(232, 232, 232, 0.15)" : "var(--border-subtle)"
                             }}
@@ -241,23 +261,23 @@ export default function Skills() {
         </div>
 
         {/* Dynamic Mapping Verification Drawer */}
-        <div className="min-h-[96px] mt-16 pt-6 border-t border-border-subtle">
+        <div className="min-h-[72px] mt-8 pt-4 border-t border-border-subtle">
           <AnimatePresence mode="wait">
             {activeUsage ? (
               <motion.div
                 key={hoveredSkill}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                className="grid grid-cols-1 md:grid-cols-2 gap-6"
+                exit={{ opacity: 0, y: -5 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                className="grid grid-cols-1 md:grid-cols-2 gap-4"
               >
                 {/* Roles deployment */}
                 {activeUsage.roles.length > 0 && (
-                  <div className="flex gap-3">
-                    <Briefcase className="w-4 h-4 text-foreground shrink-0 mt-0.5" />
+                  <div className="flex gap-2">
+                    <Briefcase className="w-3.5 h-3.5 text-foreground shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-[9px] uppercase tracking-widest font-bold text-muted mb-1">
+                      <h4 className="text-[8px] uppercase tracking-widest font-bold text-muted mb-0.5">
                         Deployed In Professional Role
                       </h4>
                       <p className="text-xs font-sans font-light text-foreground leading-relaxed">
@@ -269,10 +289,10 @@ export default function Skills() {
 
                 {/* Projects deployment */}
                 {activeUsage.projects.length > 0 && (
-                  <div className="flex gap-3">
-                    <FolderGit2 className="w-4 h-4 text-foreground shrink-0 mt-0.5" />
+                  <div className="flex gap-2">
+                    <FolderGit2 className="w-3.5 h-3.5 text-foreground shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-[9px] uppercase tracking-widest font-bold text-muted mb-1">
+                      <h4 className="text-[8px] uppercase tracking-widest font-bold text-muted mb-0.5">
                         Utilized in Case Studies
                       </h4>
                       <p className="text-xs font-sans font-light text-foreground leading-relaxed">
@@ -286,7 +306,7 @@ export default function Skills() {
               <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="text-xs font-sans font-light text-muted italic"
+                className="text-[11px] font-sans font-light text-muted italic"
               >
                 Hover over a highlighted capability to review system validation...
               </motion.p>
